@@ -1,30 +1,20 @@
 #include <stdio.h>
-#include <stdbool.h>
 void bubbleSort(int arr[], int n) {
-    for (int i = 0; i < n - 1; i++) {
-        bool swapped = false;
-        for (int j = 0; j < n - i - 1; j++) {
-            if (arr[j] > arr[j + 1]) {
-                int temp = arr[j];
+    int temp;
+    for(int i = 0; i < n - 1; i++) {
+        for(int j = 0; j < n - 1; j++) {
+            if(arr[j] > arr[j + 1]) {
+                temp = arr[j];
                 arr[j] = arr[j + 1];
                 arr[j + 1] = temp;
-                swapped = true;
-            }
-        }
-        if (!swapped) {
-            break;
-   } } }
-void printArray(int arr[], int size) {
-    for (int i = 0; i < size; i++) {
-        printf("%d ", arr[i]);
-    }
-    printf("\n");
-}
+            }} } }
 int main() {
-    int arr[] = {64, 34, 25, 12, 22, 11, 90};
-    int n = sizeof(arr) / sizeof(arr[0]);
+    int arr[] = {217,349,162,187,269,312,436,151,
+                 45,244,116,342,143,7,528};
+    int n = 15;
     bubbleSort(arr, n);
-    printf("Sorted array: \n");
-    printArray(arr, n);
+    printf("Sorted array: ");
+    for(int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);}
     return 0;
 }
